@@ -2,11 +2,11 @@
 
 ## Propósito actual
 
-Consolidar la definición inicial del briefing meteorológico aeronáutico antes de abrir la primera especificación implementable.
+Desarrollar el briefing meteorológico aeronáutico
 
 ## Fase
 
-**Definición de producto.** La visión y el storytelling son borradores revisables. No existe una spec activa.
+**Definición de producto aprobada.** La constitución, la visión y el storytelling iniciales han sido revisados y aceptados. Está autorizada la apertura de la primera spec; todavía no existe una spec activa.
 
 ## Fuentes vigentes
 
@@ -30,4 +30,4 @@ Consolidar la definición inicial del briefing meteorológico aeronáutico antes
 
 ## Bloqueos
 
-Ninguno para continuar la definición. Abrir una spec, planificar o implementar requiere una petición explícita.
+Ninguno para abrir la primera spec. Planificar, preparar tareas e implementar continúan requiriendo autorizaciones posteriores e independientes.

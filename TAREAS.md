@@ -4,15 +4,11 @@ Este archivo muestra el trabajo activo y próximo; no sustituye las tareas de un
 
 ## Ahora
 
-- Revisar y aprobar constitución, visión y storytelling iniciales.
-
-## Después de la aprobación
-
 - Elegir el primer incremento funcional que deba especificarse.
 - Abrir su carpeta semántica y redactar únicamente su `spec.md`.
 - Detenerse para revisión antes de planificar.
 
-## Fuera de esta fase
+## Todavía no autorizado
 
 - Planes de implementación.
 - Tareas ejecutables.
