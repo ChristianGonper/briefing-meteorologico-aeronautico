@@ -1,0 +1,35 @@
+[project]
+name = "skybrief"
+version = "0.1.0"
+description = "Briefing meteorológico aeronáutico para el concurso"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "geographiclib>=2.0",
+    "httpx>=0.28",
+    "netCDF4>=1.7",
+    "numpy>=2",
+    "pydantic>=2.10",
+    "uvicorn>=0.32",
+]
+
+[project.optional-dependencies]
+preparacion = ["cdsapi>=0.7"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+skybrief-catalogo = "preparacion.catalogo:main"
+skybrief-era5 = "preparacion.era5:main"
+skybrief-verificar = "preparacion.verificar:main"
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

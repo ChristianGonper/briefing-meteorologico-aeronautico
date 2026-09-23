@@ -1,0 +1,15 @@
+{
+  "fecha": "2023-11-02",
+  "completo": false,
+  "uso": "piloto",
+  "motivo": "Muestra de dos horas del recorte europeo ya versionado en datos-piloto. No es la jornada del concurso: faltan horas y la presión al nivel del mar, la temperatura a 2 m, la nubosidad y la precipitación.",
+  "fuente": "Copernicus ERA5",
+  "archivos": {
+    "niveles": {
+      "ruta": "datos-piloto/era5/europa-chorro-2023-11-02/niveles-presion-europa-23-niveles.nc"
+    },
+    "superficie": {
+      "ruta": "datos-piloto/era5/europa-chorro-2023-11-02/superficie-europa.nc"
+    }
+  }
+}

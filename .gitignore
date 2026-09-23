@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+
+node_modules/
+cliente/dist/
+cliente/.vite/
+
+# Paquete local voluminoso y credenciales. Los manifiestos sí se versionan.
+datos/brutos/
+datos/cache/
+datos/fuentes/
+datos/episodios/**/*.nc
+.cdsapirc
+*.cdsapirc

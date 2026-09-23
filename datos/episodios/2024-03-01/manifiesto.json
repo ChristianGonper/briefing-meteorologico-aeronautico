@@ -1,0 +1,15 @@
+{
+  "fecha": "2024-03-01",
+  "completo": false,
+  "uso": "piloto",
+  "motivo": "Muestra de dos horas del recorte de España ya versionado en datos-piloto. No es la jornada europea del concurso ni cubre todo el catálogo.",
+  "fuente": "Copernicus ERA5",
+  "archivos": {
+    "niveles": {
+      "ruta": "datos-piloto/era5/barcelona-madrid-2024-03-01/niveles-presion-espana-23-niveles.nc"
+    },
+    "superficie": {
+      "ruta": "datos-piloto/era5/barcelona-madrid-2024-03-01/superficie-espana.nc"
+    }
+  }
+}

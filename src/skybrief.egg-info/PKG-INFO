@@ -1,0 +1,17 @@
+Metadata-Version: 2.4
+Name: skybrief
+Version: 0.1.0
+Summary: Briefing meteorológico aeronáutico para el concurso
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi>=0.115
+Requires-Dist: geographiclib>=2.0
+Requires-Dist: httpx>=0.28
+Requires-Dist: netCDF4>=1.7
+Requires-Dist: numpy>=2
+Requires-Dist: pydantic>=2.10
+Requires-Dist: uvicorn>=0.32
+Provides-Extra: preparacion
+Requires-Dist: cdsapi>=0.7; extra == "preparacion"
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"

@@ -1,0 +1,4 @@
+[console_scripts]
+skybrief-catalogo = preparacion.catalogo:main
+skybrief-era5 = preparacion.era5:main
+skybrief-verificar = preparacion.verificar:main
