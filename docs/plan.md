@@ -1,6 +1,6 @@
 # Plan de implementación de SkyBrief
 
-**Estado:** preparado a partir de la [especificación aprobada](spec.md) el 23 de septiembre de 2026. La implementación no ha comenzado. El trabajo ejecutable se sigue en [tasks.md](tasks.md).
+**Estado:** en curso desde el 23 de septiembre de 2026, a partir de la [especificación aprobada](spec.md). El trabajo que falta se sigue en [tasks.md](tasks.md).
 
 ## Resultado y fronteras
 
