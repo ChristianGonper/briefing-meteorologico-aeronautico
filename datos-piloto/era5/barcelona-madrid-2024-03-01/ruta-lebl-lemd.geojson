@@ -1,0 +1,130 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "salida-estimada",
+        "points": [
+          "LEBL",
+          "BCN"
+        ],
+        "description": "Conexión estimada de aeropuerto a aerovía.",
+        "distance_km": 2.7
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            2.0783333333333336,
+            41.29694444444444
+          ],
+          [
+            2.1077777777777778,
+            41.30722222222222
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "N975",
+        "points": [
+          "BCN",
+          "ANTON",
+          "XIKEN",
+          "OSLAP",
+          "SALAS",
+          "RAMON",
+          "NEXAS",
+          "DISVU",
+          "ADUXO",
+          "CJN",
+          "PALIO",
+          "AKOKI"
+        ],
+        "description": "Aerovía RNAV N975, sentido oeste.",
+        "distance_km": 465.8
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            2.1077777777777778,
+            41.30722222222222
+          ],
+          [
+            1.6983333333333333,
+            41.25972222222222
+          ],
+          [
+            1.1663888888888887,
+            41.19611111111111
+          ],
+          [
+            0.6666666666666666,
+            41.13388888888889
+          ],
+          [
+            0.4763888888888889,
+            41.109722222222224
+          ],
+          [
+            -0.2852777777777778,
+            41.009166666666665
+          ],
+          [
+            -0.7927777777777778,
+            40.87111111111111
+          ],
+          [
+            -1.2633333333333334,
+            40.74027777777778
+          ],
+          [
+            -2.0641666666666665,
+            40.51222222222222
+          ],
+          [
+            -2.544722222222222,
+            40.371944444444445
+          ],
+          [
+            -3.0483333333333333,
+            40.26222222222222
+          ],
+          [
+            -3.218611111111111,
+            40.224444444444444
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "segment": "llegada-estimada",
+        "points": [
+          "AKOKI",
+          "LEMD"
+        ],
+        "description": "Conexión estimada de aerovía a aeropuerto.",
+        "distance_km": 40.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -3.218611111111111,
+            40.224444444444444
+          ],
+          [
+            -3.560833333333333,
+            40.47222222222222
+          ]
+        ]
+      }
+    }
+  ]
+}
