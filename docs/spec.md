@@ -1,6 +1,6 @@
 # Especificación de SkyBrief para el concurso
 
-**Estado:** propuesta para revisión del autor, 23 de septiembre de 2026. Esta especificación concreta el [concepto de producto](concepto-aplicacion.md). Tras su aprobación servirá para preparar el plan y las tareas de implementación; no fija todavía la tecnología de la interfaz ni el diseño visual compartido de AeroLab.
+**Estado:** aprobada por el autor el 23 de septiembre de 2026. Esta especificación concreta el [concepto de producto](concepto-aplicacion.md) y es la base del [plan](plan.md) y las [tareas](tasks.md). El lenguaje visual compartido de AeroLab se cerrará antes de implementar las pantallas finales.
 
 ## Resultado esperado
 
