@@ -17,3 +17,6 @@ datos/fuentes/
 datos/episodios/**/*.nc
 .cdsapirc
 *.cdsapirc
+
+# Archivos temporales
+tmp/

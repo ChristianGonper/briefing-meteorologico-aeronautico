@@ -1,0 +1,57 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-canvas: #F5F8FC;
+    --color-surface: #FFFFFF;
+    --color-ink: #10284E;
+    --color-muted: #5D6F8A;
+    --color-border: #D9E3F0;
+    --color-primary: #255EA8;
+    --color-teal: #007F7A;
+    --color-amber: #9A5A00;
+    --color-red: #B42318;
+  }
+
+  body {
+    background-color: #F5F8FC;
+    color: #10284E;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  .font-mono-aero {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F8FC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D9E3F0;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B8CADE;
+}
