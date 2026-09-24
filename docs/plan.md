@@ -1,6 +1,6 @@
 # Plan de implementación de SkyBrief
 
-**Estado:** en curso desde el 23 de septiembre de 2026, a partir de la [especificación aprobada](spec.md). El trabajo que falta se sigue en [tasks.md](tasks.md).
+**Estado:** en fase de aceptación final (septiembre de 2026), a partir de la [especificación aprobada](spec.md). Las fases 1 a 5 y las pruebas automatizadas (6.1, 6.3) están implementadas y verificadas. Se sigue la acreditación interactiva de aceptación en [tasks.md](tasks.md).
 
 ## Resultado y fronteras
 
@@ -62,3 +62,9 @@ La fase 1 fija los contratos. Después pueden avanzar **catálogo/ERA5**, **moto
 ## Decisiones durante la ejecución
 
 Si el catálogo válido baja de 700, falta cobertura europea en alguno de los episodios, no se consiguen los campos comprometidos o un índice deja de ser defendible, se documentará la evidencia y se revisará el alcance con el autor antes de sustituir una fuente o una regla sustancial. Las decisiones ordinarias de librería, almacenamiento y rendimiento se registrarán en la documentación técnica del producto.
+
+## Refinamiento de lectura y mapas (24 de septiembre)
+
+La [revisión aprobada](spec.md#revisión-de-lectura-y-mapas-para-públicos-no-expertos) se ejecuta sobre `client/` sin alterar los contratos meteorológicos. El trabajo se organiza en tres frentes independientes: lectura METAR/TAF en resumen y ficha; explorador de aeropuertos; mapa sinóptico y leyendas. La selección de pista, el pie y la coherencia de navegación se integran al reunir las vistas. Las referencias visuales de AeroLab orientan composición y tono, con datos reales y estados verificables.
+
+Primero se aplica una opción cartográfica local, legible y coherente en las vistas existentes; después se contrastan sus límites frente a la alternativa oscura prevista en la especificación. La decisión visual se registra en `docs/decisiones-tecnicas.md`. La aceptación exige compilar el cliente y recorrer las pantallas a anchuras de móvil y escritorio, con teclado y puntero, comprobando los cinco criterios específicos de la revisión. El trabajo temporal de esta sección se compactará cuando concluya el refinamiento.

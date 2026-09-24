@@ -10,19 +10,19 @@ En dos terminales, desde esta carpeta:
 
 ```text
 uv sync
-uv run uvicorn skybrief.main:app --host 127.0.0.1 --port 8000
+uv run uvicorn skybrief.main:app --host 127.0.0.1 --port 8001
 ```
 
 ```text
-npm --prefix cliente install
-npm --prefix cliente run dev
+npm --prefix client install
+npm --prefix client run dev
 ```
 
-La interfaz queda en `http://127.0.0.1:5173` y llama al servicio por `/api`. Comprobaciones:
+La interfaz queda en `http://127.0.0.1:5173` (o en el siguiente puerto libre) y llama al servicio por `/api` (en el puerto 8001). Si el servicio usa otro puerto, configura `SKYBRIEF_API_TARGET` antes de arrancar Vite. Comprobaciones:
 
 ```text
 uv run pytest
-npm --prefix cliente run build
+npm --prefix client run build
 ```
 
 ## Datos
@@ -33,18 +33,16 @@ El catálogo candidato está en `datos/catalogo/candidatos.json`: 795 aeropuerto
 uv run skybrief-catalogo
 ```
 
-Los NetCDF del concurso no van en Git. Hoy el servicio abre las muestras piloto de dos horas que ya están en `datos-piloto/`. Sirven para desarrollar y para ver el mapa, y la interfaz las señala como muestra, no como jornada del concurso. Faltan horas y, en superficie, la presión al nivel del mar, la temperatura a 2 m, la nubosidad y la precipitación.
+Los NetCDF del concurso no van en Git, pero el paquete de concurso está completamente preparado en local (`datos/episodios/2023-11-02/` y `datos/episodios/2024-03-01/`), verificado con 24 horas consecutivas UTC, 23 niveles de presión y variables de superficie. El catálogo común publicado (`datos/catalogo/catalogo.json`) cuenta con 795 aeropuertos validados para ambos episodios, incluyendo León (LELN) y todos los pares destacados.
 
-Para preparar una jornada completa hace falta el extra de Copernicus y el `.cdsapirc` del usuario, que no se copia al repositorio:
+Para verificar los datos locales o preparar nuevas jornadas con Copernicus:
 
 ```text
 uv sync --extra preparacion
-uv run skybrief-era5 2023-11-02
-uv run skybrief-era5 2024-03-01
 uv run skybrief-verificar
 ```
 
-`skybrief-verificar` copia los archivos a `datos/episodios/`, escribe hashes y horas, y sólo publica `datos/catalogo/catalogo.json` si las dos jornadas están completas y el catálogo común sigue teniendo al menos 700 aeropuertos, con LELN.
+`skybrief-verificar` valida dimensiones, horas consecutivas, unidades y rangos físicos de los episodios, comprueba que cada aeropuerto y geodésica esté contenida en el dominio con margen de interpolación, y publica `datos/catalogo/catalogo.json`. La demostración funciona 100% de manera local y fuera de línea para la meteorología histórica.
 
 ## Qué calcula
 
