@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyBrief · Póster EIIIA 2026</title>
+  <style>
+    @page {
+      size: 750mm 1050mm;
+      margin: 0;
+    }
+
+    :root {
+      --sky: #dbeef4;
+      --ink: #10284e;
+      --teal: #007f7a;
+      --body: #263b56;
+      --line: #9eb4c9;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--sky);
+    }
+
+    body {
+      font-family: Calibri, Arial, sans-serif;
+      color: var(--body);
+    }
+
+    .poster {
+      position: relative;
+      width: 750mm;
+      height: 1050mm;
+      overflow: hidden;
+      background: var(--sky);
+    }
+
+    .header {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 130mm;
+    }
+
+    .header-original {
+      display: block;
+      width: 750mm;
+      height: 130mm;
+    }
+
+    .header-mask {
+      position: absolute;
+      left: 85mm;
+      top: 73mm;
+      width: 502mm;
+      height: 57mm;
+      background: var(--sky);
+    }
+
+    .header-fields {
+      position: absolute;
+      left: 72.9mm;
+      top: 79mm;
+      width: 538.1mm;
+      color: #000;
+      text-align: center;
+    }
+
+    .header-title {
+      margin: 0;
+      font-size: 19.05mm;
+      line-height: 1.02;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .header-title .course {
+      font-size: 15.87mm;
+    }
+
+    .header-author {
+      margin: 2.2mm 0 0;
+      font-size: 14.11mm;
+      line-height: 1.04;
+      font-weight: 700;
+    }
+
+    .header-degree {
+      margin: 1mm 0 0;
+      font-size: 8.47mm;
+      line-height: 1.1;
+    }
+
+    .panel {
+      position: absolute;
+      width: 340mm;
+      box-sizing: border-box;
+      padding: 9mm 10mm 8mm;
+      background: #fff;
+      border: .5mm solid var(--line);
+    }
+
+    .panel h2 {
+      margin: -9mm -10mm 8mm;
+      padding: 5.4mm 9mm 5.8mm;
+      background: var(--ink);
+      color: #fff;
+      font-size: 11.2mm;
+      line-height: 1.1;
+      letter-spacing: .01em;
+      font-weight: 700;
+    }
+
+    .panel p {
+      margin: 0 0 5mm;
+      font-size: 9mm;
+      line-height: 1.22;
+      text-wrap: pretty;
+    }
+
+    .panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .panel strong {
+      color: var(--ink);
+    }
+
+    .panel figure {
+      margin: 4mm 0 0;
+    }
+
+    .panel figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .panel figcaption {
+      margin-top: 2.5mm;
+      font-size: 6.4mm;
+      line-height: 1.2;
+      color: #4f6178;
+    }
+
+    .intro {
+      left: 25mm;
+      top: 151mm;
+      height: 141mm;
+    }
+
+    .objective {
+      left: 385mm;
+      top: 151mm;
+      height: 141mm;
+    }
+
+    .context {
+      left: 25mm;
+      top: 305mm;
+      height: 252mm;
+    }
+
+    .design {
+      left: 385mm;
+      top: 305mm;
+      height: 184mm;
+    }
+
+    .app {
+      left: 385mm;
+      top: 502mm;
+      height: 291mm;
+    }
+
+    .app figure img {
+      height: auto;
+      border: .4mm solid var(--line);
+      box-sizing: border-box;
+    }
+
+    .evaluation {
+      left: 25mm;
+      top: 570mm;
+      height: 268mm;
+    }
+
+    .limits {
+      left: 25mm;
+      top: 851mm;
+      height: 115mm;
+    }
+
+    .conclusions {
+      left: 385mm;
+      top: 806mm;
+      height: 160mm;
+    }
+
+    .footer {
+      position: absolute;
+      left: 25mm;
+      top: 979mm;
+      width: 700mm;
+      height: 55mm;
+      display: flex;
+      align-items: center;
+      box-sizing: border-box;
+      padding: 3mm 8mm;
+      background: #fff;
+      border-top: 2mm solid var(--teal);
+    }
+
+    .footer .qr {
+      width: 43mm;
+      height: 43mm;
+      flex: none;
+    }
+
+    .footer .contact {
+      margin-left: 0;
+      width: 340mm;
+    }
+
+    .footer .contact strong {
+      display: block;
+      font-size: 7.3mm;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .footer .contact span {
+      display: block;
+      margin-top: 1mm;
+      font-size: 6.4mm;
+      line-height: 1.15;
+    }
+
+    .footer .sources {
+      margin-left: auto;
+      width: 290mm;
+      font-size: 5.1mm;
+      line-height: 1.15;
+    }
+
+    .footer .sources strong {
+      color: var(--ink);
+    }
+
+    @media screen {
+      .poster {
+        margin: 18px auto;
+        box-shadow: 0 10px 35px #10284e33;
+      }
+    }
+
+    @media print {
+
+      html,
+      body {
+        width: 750mm;
+        height: 1050mm;
+      }
+
+      .poster {
+        margin: 0;
+        box-shadow: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="poster">
+    <header class="header">
+      <img class="header-original" src="assets/header-template.png"
+        alt="Cabecera de la VI Exposición-Concurso de Prototipos, con los logotipos de la Universidad de León y de la Escuela de Ingenierías">
+      <div class="header-mask" aria-hidden="true"></div>
+      <div class="header-fields">
+        <h1 class="header-title">SKYBRIEF. <span class="course">Curso 2026/2027</span></h1>
+        <p class="header-author">Christian González Pérez</p>
+        <p class="header-degree">Grado en Ingeniería Aeroespacial · AeroLab</p>
+      </div>
+    </header>
+
+    <section class="panel intro" aria-labelledby="intro-title">
+      <h2 id="intro-title">INTRODUCCIÓN</h2>
+      <p>La meteorología aeronáutica se consulta en partes de aeropuerto y campos atmosféricos. Su consulta requiere
+        recopilar fuentes de información dispersas. Su análisis resulta complejo para quien no tiene conocimientos
+        avanzados.</p>
+      <p><strong>SkyBrief</strong> reúne una lectura accesible de METAR y TAF actualizados con mapas, rutas y perfiles
+        de episodios meteorológicos históricos..</p>
+    </section>
+
+    <section class="panel objective" aria-labelledby="objective-title">
+      <h2 id="objective-title">OBJETIVO</h2>
+      <p>El prototipo permite pasar por una visión europea amplia, una ruta entre aeropuertos y el detalle local.
+        Muestra qué condiciones se observan ahora y qué se puede estudiar en dos episodios históricos.</p>
+      <p>El usuario elige aeropuertos, episodio, hora y campo meteorológico. La aplicación conserva los partes
+        originales y el método de los indicadores para poder contrastar la síntesis.</p>
+    </section>
+
+    <section class="panel context" aria-labelledby="context-title">
+      <h2 id="context-title">RESUMEN DE RUTA</h2>
+      <p>La ruta <strong>Barcelona–Katowice</strong> une partes actuales del origen y el destino con un
+        escenario ERA5 de un episodio histórico. La separación temporal aparece en la propia pantalla.</p>
+      <figure>
+        <img src="assets/captura-resumen-franja.png"
+          alt="Captura real del resumen: METAR y TAF de Barcelona y París, mapa con ruta cargada y perfil vertical">
+        <figcaption>Ruta LEBL–EPKT cargada. Los partes actuales y el episodio del 2 de noviembre de 2023 se presentan
+          por separado.</figcaption>
+      </figure>
+    </section>
+
+    <section class="panel design" aria-labelledby="design-title">
+      <h2 id="design-title">DISEÑO Y DESARROLLO</h2>
+      <p>La interfaz ofrece tres entradas: <strong>resumen, aeropuertos y mapa sinóptico</strong>. La ruta sigue una
+        geodésica WGS84 entre dos aeropuertos europeos y se muestrea sobre campos horarios.</p>
+      <p>El perfil muestra ascenso, crucero y descenso. Tres indicadores exploran turbulencia en aire claro (Ellrod1),
+        cizalladura vertical y potencial de engelamiento por tramo.</p>
+    </section>
+
+    <section class="panel app" aria-labelledby="app-title">
+      <h2 id="app-title">MAPA SINÓPTICO INTERACTIVO</h2>
+      <p>El mapa permite cambiar de hora, nivel y variable. Esta vista muestra el viento a <strong>300 hPa</strong>
+        durante el episodio del 2 de noviembre de 2023, con la ruta LEBL–EPKT superpuesta.</p>
+      <figure>
+        <img src="assets/captura-mapa-enfoque.png"
+          alt="Captura real del mapa ERA5 de viento a 300 hPa con vectores, isolíneas, escala y ruta Barcelona-París cargada">
+        <figcaption>Viento ERA5, 12:00 UTC. El chorro representa viento intenso</figcaption>
+      </figure>
+    </section>
+
+    <section class="panel evaluation" aria-labelledby="evaluation-title">
+      <h2 id="evaluation-title">DETALLE AEROPORTUARIO</h2>
+      <figure>
+        <img src="assets/captura-detalle-franja.png"
+          alt="Ficha real de Charles de Gaulle con lectura METAR y TAF, horas de observación y emisión, y módulo de pista">
+        <figcaption>Ficha de EPKT: lectura breve, acceso al desglose aeronáutico y al código original de cada parte.
+        </figcaption>
+      </figure>
+      <p>La ficha conserva la hora observada del METAR y la emisión y validez del TAF. El módulo de pista calcula
+        componentes del viento cuando el parte aporta una dirección utilizable.</p>
+    </section>
+
+    <section class="panel limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">DATOS Y LÍMITES</h2>
+      <p>Los METAR y TAF proceden de la Data API del <strong>Aviation Weather Center</strong>. Los dos episodios usan
+        campos horarios <strong>ERA5 de Copernicus</strong> preparados localmente.</p>
+      <p>La ruta es ilustrativa: no representa aerovías ni un vuelo real. Una ausencia de datos se distingue de una
+        evaluación sin señal; los indicadores no son avisos operativos.</p>
+    </section>
+
+    <section class="panel conclusions" aria-labelledby="conclusions-title">
+      <h2 id="conclusions-title">CONCLUSIONES</h2>
+      <p>SkyBrief conecta la escala continental, la ruta y el aeropuerto en una lectura que deja visibles el tiempo y la
+        procedencia de cada dato.</p>
+      <p>El prototipo muestra que una síntesis comprensible puede convivir con el parte original, las variables, las
+        unidades y el método. Sus mapas y perfiles permiten explorar el caso y volver a comprobar cómo se obtuvo cada
+        señal.</p>
+    </section>
+
+    <footer class="footer">
+      <div class="contact">
+        <strong>Christian González Pérez · AeroLab</strong>
+        <span>christian.gonzalez.perez@proton.me</span>
+      </div>
+      <div class="sources"><strong>FUENTES</strong><br>Aviation Weather Center Data API · ECMWF/Copernicus ERA5 ·
+        Natural Earth · OurAirports. Capturas reales de SkyBrief; fechas, unidades y métodos disponibles en la
+        aplicación.</div>
+    </footer>
+  </main>
+</body>
+
+</html>

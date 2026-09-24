@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyBrief · Póster EIIIA 2026</title>
+  <style>
+    @page {
+      size: 750mm 1050mm;
+      margin: 0;
+    }
+
+    :root {
+      --sky: #dbeef4;
+      --ink: #10284e;
+      --teal: #007f7a;
+      --body: #263b56;
+      --line: #9eb4c9;
+      --blue: #255ea8;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--sky);
+    }
+
+    body {
+      color: var(--body);
+      font-family: Calibri, Arial, sans-serif;
+    }
+
+    .poster {
+      position: relative;
+      width: 750mm;
+      height: 1050mm;
+      overflow: hidden;
+      background: var(--sky);
+    }
+
+    .header {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 130mm;
+    }
+
+    .header-original {
+      display: block;
+      width: 750mm;
+      height: 130mm;
+    }
+
+    /* Conserva los dos logotipos y sustituye solo el bloque de título existente. */
+    .header-mask {
+      position: absolute;
+      left: 85mm;
+      top: 73mm;
+      width: 502mm;
+      height: 57mm;
+      background: var(--sky);
+    }
+
+    .header-fields {
+      position: absolute;
+      left: 72.9mm;
+      top: 76mm;
+      width: 538.1mm;
+      color: #000;
+      text-align: center;
+    }
+
+    .header-title {
+      margin: 0;
+      font-size: 18mm;
+      line-height: 1.02;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .header-title .course {
+      font-size: 14.5mm;
+    }
+
+    .header-author {
+      margin: 2mm 0 0;
+      font-size: 13.4mm;
+      line-height: 1.04;
+      font-weight: 700;
+    }
+
+    .header-degree {
+      margin: 1mm 0 0;
+      font-size: 8mm;
+      line-height: 1.1;
+    }
+
+    .panel {
+      position: absolute;
+      box-sizing: border-box;
+      padding: 8mm 9mm 7mm;
+      background: #fff;
+      border: .5mm solid var(--line);
+    }
+
+    .panel h2 {
+      margin: -8mm -9mm 7mm;
+      padding: 4.8mm 8mm 5mm;
+      background: var(--ink);
+      color: #fff;
+      font-size: 10.2mm;
+      line-height: 1.1;
+      letter-spacing: .01em;
+    }
+
+    .panel p {
+      margin: 0 0 4mm;
+      font-size: 8.1mm;
+      line-height: 1.2;
+      text-wrap: pretty;
+    }
+
+    .panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .panel strong {
+      color: var(--ink);
+    }
+
+    .intro {
+      left: 25mm;
+      top: 151mm;
+      width: 340mm;
+      height: 137mm;
+    }
+
+    .objective {
+      left: 385mm;
+      top: 151mm;
+      width: 340mm;
+      height: 137mm;
+    }
+
+    .times {
+      left: 25mm;
+      top: 301mm;
+      width: 340mm;
+      height: 190mm;
+    }
+
+    .route {
+      left: 385mm;
+      top: 301mm;
+      width: 340mm;
+      height: 190mm;
+    }
+
+    .times-list {
+      display: grid;
+      gap: 5mm;
+    }
+
+    .time-item {
+      display: grid;
+      grid-template-columns: 39mm 1fr;
+      gap: 4mm;
+      align-items: start;
+      padding-bottom: 4mm;
+      border-bottom: .4mm solid #d9e3f0;
+    }
+
+    .time-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .time-label {
+      padding: 2mm 2.5mm;
+      background: #eaf2fc;
+      color: var(--blue);
+      font-size: 7mm;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .time-item p {
+      margin: 0;
+      font-size: 7.7mm;
+    }
+
+    .route-steps {
+      display: grid;
+      grid-template-columns: 1fr 14mm 1fr 14mm 1fr;
+      align-items: center;
+      gap: 2mm;
+      margin: 3mm 0 5mm;
+    }
+
+    .route-step {
+      min-height: 28mm;
+      display: grid;
+      place-content: center;
+      padding: 3mm;
+      border: .5mm solid #c6d8ef;
+      background: #f5f8fc;
+      color: var(--ink);
+      font-size: 7mm;
+      line-height: 1.13;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .route-arrow {
+      color: var(--teal);
+      font-size: 9mm;
+      text-align: center;
+    }
+
+    .screens {
+      left: 25mm;
+      top: 504mm;
+      width: 700mm;
+      height: 304mm;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 7mm;
+      background: transparent;
+      border: 0;
+    }
+
+    .screen-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 6mm;
+      background: #fff;
+      border: .5mm solid var(--line);
+    }
+
+    .screen-card h2 {
+      margin: -6mm -6mm 5mm;
+      padding: 4mm 5mm;
+      background: var(--ink);
+      color: #fff;
+      font-size: 8.4mm;
+      line-height: 1.1;
+    }
+
+    .screen-card figure {
+      margin: 0;
+    }
+
+    .screen-frame {
+      width: 100%;
+      height: 224mm;
+      display: grid;
+      place-items: center;
+      box-sizing: border-box;
+      border: .4mm solid #cad8e8;
+      background: #f5f8fc;
+    }
+
+    .screen-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .screen-placeholder {
+      padding: 8mm;
+      color: #5d6f8a;
+      font-size: 7mm;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .screen-card figcaption {
+      margin-top: 4mm;
+      color: #4f6178;
+      font-size: 6.2mm;
+      line-height: 1.2;
+    }
+
+    .method {
+      left: 25mm;
+      top: 823mm;
+      width: 340mm;
+      height: 139mm;
+    }
+
+    .limits {
+      left: 385mm;
+      top: 823mm;
+      width: 340mm;
+      height: 139mm;
+    }
+
+    .method p,
+    .limits p {
+      font-size: 7.4mm;
+      line-height: 1.18;
+    }
+
+    .indicators {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2mm;
+      margin-top: 3mm;
+    }
+
+    .indicator {
+      padding: 2mm 3mm;
+      border: .35mm solid #c6d8ef;
+      background: #f5f8fc;
+      color: var(--ink);
+      font-size: 6.2mm;
+      font-weight: 700;
+    }
+
+    .footer {
+      position: absolute;
+      left: 25mm;
+      top: 978mm;
+      width: 700mm;
+      height: 55mm;
+      display: flex;
+      align-items: center;
+      box-sizing: border-box;
+      padding: 3mm 8mm;
+      background: #fff;
+      border-top: 2mm solid var(--teal);
+    }
+
+    .footer .brand {
+      width: 185mm;
+      flex: none;
+      color: var(--ink);
+      font-size: 7.2mm;
+      font-weight: 700;
+    }
+
+    .footer .sources {
+      margin-left: auto;
+      max-width: 475mm;
+      font-size: 5.2mm;
+      line-height: 1.2;
+      text-align: right;
+    }
+
+    .footer .sources strong {
+      color: var(--ink);
+    }
+
+    @media screen {
+      .poster {
+        zoom: max(.2, min(1, calc(100vw / 750mm)));
+      }
+
+      .poster {
+        margin: 18px auto;
+        box-shadow: 0 10px 35px #10284e33;
+      }
+    }
+
+    @media print {
+      html,
+      body {
+        width: 750mm;
+        height: 1050mm;
+      }
+
+      .poster {
+        margin: 0;
+        zoom: 1;
+        box-shadow: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="poster">
+    <header class="header">
+      <img class="header-original" src="assets/header-template.png"
+        alt="Cabecera de la VI Exposición-Concurso de Prototipos, con los logotipos de la Universidad de León y la Escuela">
+      <div class="header-mask" aria-hidden="true"></div>
+      <div class="header-fields">
+        <h1 class="header-title">SKYBRIEF. <span class="course">Curso 2026/2027</span></h1>
+        <p class="header-author">Christian González Pérez</p>
+        <p class="header-degree">Grado en Ingeniería Aeroespacial · AeroLab</p>
+      </div>
+    </header>
+
+    <section class="panel intro" aria-labelledby="intro-title">
+      <h2 id="intro-title">EL TIEMPO, EN CONTEXTO DE VUELO</h2>
+      <p>La meteorología aeronáutica combina partes codificados, campos atmosféricos y datos con horas distintas. <strong>SkyBrief reúne esas lecturas</strong> para entender primero el aeropuerto y después seguir las condiciones de una ruta ilustrativa.</p>
+    </section>
+
+    <section class="panel objective" aria-labelledby="objective-title">
+      <h2 id="objective-title">UNA LECTURA, VARIOS NIVELES</h2>
+      <p>Consulta una síntesis en lenguaje claro, abre el detalle aeronáutico y conserva a mano el parte original. Cambia de aeropuerto, episodio, hora y variable para explorar los datos con su procedencia, unidades y método.</p>
+    </section>
+
+    <section class="panel times" aria-labelledby="times-title">
+      <h2 id="times-title">DOS RELOJES METEOROLÓGICOS</h2>
+      <div class="times-list">
+        <div class="time-item">
+          <div class="time-label">AHORA</div>
+          <p><strong>METAR:</strong> condiciones observadas. <strong>TAF:</strong> evolución prevista. Cada parte mantiene su hora y su código; la lectura sencilla no sustituye al original.</p>
+        </div>
+        <div class="time-item">
+          <div class="time-label">FECHADO</div>
+          <p>Dos episodios de reanálisis <strong>ERA5</strong>, del 2 de noviembre de 2023 y el 1 de marzo de 2024, permiten examinar mapas y rutas sin mezclarlos con los partes actuales.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel route" aria-labelledby="route-title">
+      <h2 id="route-title">DE EUROPA AL PERFIL DEL VUELO</h2>
+      <div class="route-steps" aria-label="Del mapa europeo al aeropuerto de destino pasando por la ruta y su perfil">
+        <div class="route-step">MAPA<br>EUROPEO</div>
+        <div class="route-arrow" aria-hidden="true">→</div>
+        <div class="route-step">RUTA<br>Y PERFIL</div>
+        <div class="route-arrow" aria-hidden="true">→</div>
+        <div class="route-step">DESTINO<br>Y PARTES</div>
+      </div>
+      <p>La ruta conecta dos aeropuertos con una <strong>geodésica WGS84</strong>. El perfil muestra ascenso, crucero y descenso sobre los campos horarios del episodio elegido.</p>
+      <p>Tres indicadores resumen señales por tramo: <strong>turbulencia en aire claro (Ellrod1), cizalladura vertical y potencial de engelamiento</strong>.</p>
+    </section>
+
+    <section class="screens" aria-label="Pantallas reales de SkyBrief">
+      <article class="screen-card">
+        <h2>RESUMEN DE RUTA</h2>
+        <figure>
+          <div class="screen-frame"><div class="screen-placeholder">Pendiente de insertar la captura final del resumen con ruta, partes y perfil.<br><br>Archivo: <strong>captura-resumen.png</strong></div></div>
+          <figcaption>Partes actuales del origen y destino junto a un episodio histórico, su mapa y el perfil vertical de la ruta.</figcaption>
+        </figure>
+      </article>
+      <article class="screen-card">
+        <h2>DETALLE AEROPORTUARIO</h2>
+        <figure>
+          <div class="screen-frame"><div class="screen-placeholder">Pendiente de insertar la captura final del detalle METAR/TAF y selección de pista.<br><br>Archivo: <strong>captura-detalle.png</strong></div></div>
+          <figcaption>Interpretación, campos aeronáuticos, código original y componentes del viento para la pista.</figcaption>
+        </figure>
+      </article>
+      <article class="screen-card">
+        <h2>MAPA SINÓPTICO</h2>
+        <figure>
+          <div class="screen-frame"><div class="screen-placeholder">Pendiente de insertar la captura final del mapa sinóptico con fecha, nivel y leyenda.<br><br>Archivo: <strong>captura-sinoptico.png</strong></div></div>
+          <figcaption>Viento en altura, vectores, contornos y lectura de un campo fechado sobre Europa.</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section class="panel method" aria-labelledby="method-title">
+      <h2 id="method-title">DATOS Y MÉTODO</h2>
+      <p>METAR/TAF: API del <strong>Aviation Weather Center</strong>, con marca temporal y caché identificadas. Episodios: campos horarios locales de <strong>ERA5 / Copernicus</strong>. La ruta se muestrea sobre su geodésica; los indicadores se calculan con variables y cortes documentados.</p>
+      <div class="indicators" aria-label="Indicadores meteorológicos">
+        <span class="indicator">Ellrod1</span>
+        <span class="indicator">Cizalladura vertical</span>
+        <span class="indicator">Potencial de engelamiento</span>
+      </div>
+    </section>
+
+    <section class="panel limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">QUÉ PERMITE CONCLUIR</h2>
+      <p>Una ausencia de datos no se presenta como ausencia de señal. El viento intenso y la corriente en chorro se muestran como campos meteorológicos; <strong>por sí solos no se etiquetan como turbulencia</strong>.</p>
+      <p>La ruta es ilustrativa: no reconstruye aerovías ni representa un vuelo real. Los indicadores son estimaciones basadas en ERA5, no observaciones locales ni avisos operativos.</p>
+    </section>
+
+    <footer class="footer">
+      <div class="brand">AeroLab · SkyBrief</div>
+      <div class="sources"><strong>FUENTES Y CARTOGRAFÍA</strong><br>Aviation Weather Center Data API · ECMWF/Copernicus ERA5 · Natural Earth · OurAirports. Fechas, unidades y método se consultan en la aplicación.</div>
+    </footer>
+  </main>
+</body>
+
+</html>
