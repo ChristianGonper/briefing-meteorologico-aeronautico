@@ -54,20 +54,19 @@ def _no_aplica(motivo: str) -> IndicadorMuestra:
     return IndicadorMuestra(estado="no_aplica", motivo=motivo)
 
 
-def evaluar(muestra: dict[str, float] | None, fase: str) -> dict[str, IndicadorMuestra]:
+def evaluar(muestra: dict[str, float | None] | None, fase: str) -> dict[str, IndicadorMuestra]:
     if muestra is None:
         motivo = "No hay dos niveles válidos que encierren la posición, o el punto queda fuera de la malla."
         return {"ellrod1": _sin_dato(motivo), "cizalladura": _sin_dato(motivo), "engelamiento": _sin_dato(motivo)}
 
-    necesarios = ("presion_hpa", "altura_m", "deformacion_s1", "cizalladura_s1", "temperatura_c", "humedad_pct", "liquido_gkg")
-    if any(not math.isfinite(float(muestra[nombre])) for nombre in necesarios):
-        return {
-            "ellrod1": _sin_dato("Falta algún valor finito en la columna."),
-            "cizalladura": _sin_dato("Falta algún valor finito en la columna."),
-            "engelamiento": _sin_dato("Falta algún valor finito en la columna."),
-        }
+    def valido(*nombres: str) -> bool:
+        return all(muestra.get(nombre) is not None and math.isfinite(float(muestra[nombre])) for nombre in nombres)
 
-    if muestra["presion_hpa"] <= 500:
+    if not valido("presion_hpa"):
+        ellrod_m = _sin_dato("Falta la presión evaluada.")
+    elif muestra["presion_hpa"] <= 500 and not valido("deformacion_s1", "cizalladura_s1"):
+        ellrod_m = _sin_dato("Falta deformación o cizalladura válida en esta capa.")
+    elif muestra["presion_hpa"] <= 500:
         ellrod = muestra["cizalladura_s1"] * muestra["deformacion_s1"]
         ellrod_m = IndicadorMuestra(
             estado=categoria(ellrod, ELLROD_BAJO, ELLROD_MEDIO, ELLROD_ALTO),
@@ -77,7 +76,11 @@ def evaluar(muestra: dict[str, float] | None, fase: str) -> dict[str, IndicadorM
     else:
         ellrod_m = _no_aplica("La presión de la muestra es mayor de 500 hPa.")
 
-    if fase in ("ascenso", "descenso") and muestra["altura_m"] <= 5000:
+    if not valido("altura_m"):
+        cizalla_m = _sin_dato("Falta la altura del campo.")
+    elif fase in ("ascenso", "descenso") and muestra["altura_m"] <= 5000 and not valido("cizalladura_s1"):
+        cizalla_m = _sin_dato("Falta cizalladura válida en esta capa.")
+    elif fase in ("ascenso", "descenso") and muestra["altura_m"] <= 5000:
         cizalla = muestra["cizalladura_s1"] * 1000
         cizalla_m = IndicadorMuestra(
             estado=categoria(cizalla, CIZALLADURA_BAJO, CIZALLADURA_MEDIO, CIZALLADURA_ALTO),
@@ -87,6 +90,9 @@ def evaluar(muestra: dict[str, float] | None, fase: str) -> dict[str, IndicadorM
     else:
         cizalla_m = _no_aplica("Sólo se evalúa en ascenso o descenso por debajo de 5000 m.")
 
+    if not valido("temperatura_c", "humedad_pct", "liquido_gkg"):
+        hielo = _sin_dato("Falta temperatura, humedad o agua líquida modelada en esta capa.")
+        return {"ellrod1": ellrod_m, "cizalladura": cizalla_m, "engelamiento": hielo}
     indice = potencial_engelamiento(muestra["temperatura_c"], muestra["humedad_pct"], muestra["liquido_gkg"])
     variables = {
         "temperatura_c": muestra["temperatura_c"],

@@ -289,7 +289,7 @@ class Episodio:
                 return indice
         return None
 
-    def columna(self, momento: datetime, latitud: float, longitud: float) -> list[dict[str, float]] | None:
+    def columna(self, momento: datetime, latitud: float, longitud: float, incluir_superficie: bool = False) -> list[dict[str, float | None]] | None:
         self.asegurar()
         indice = self.indice_hora(momento)
         if indice is None or self._lat is None or self._lon is None:
@@ -322,10 +322,43 @@ class Episodio:
             registro["altura_m"] = altura_geopotencial(registro["z"])
             registros.append(registro)
         registros.sort(key=lambda item: item["altura_m"])
+        if incluir_superficie and registros and "u10" in campos and "v10" in campos and "t2m" in campos:
+            sp_hpa = interpolar(campos["sp"], posicion) / 100
+            bajo_nivel = registros[0]
+            if math.isfinite(sp_hpa) and sp_hpa > bajo_nivel["p"]:
+                u10 = interpolar(campos["u10"], posicion)
+                v10 = interpolar(campos["v10"], posicion)
+                t2m = interpolar(campos["t2m"], posicion)
+                T_avg = (t2m + bajo_nivel["t"]) / 2.0
+                h_sfc = bajo_nivel["altura_m"] - (287.05 * T_avg / 9.80665) * math.log(sp_hpa / bajo_nivel["p"])
+                sfc_record = {
+                    "p": sp_hpa,
+                    "u": u10,
+                    "v": v10,
+                    "t": t2m,
+                    "r": None,
+                    "clwc": None,
+                    "z": h_sfc * 9.80665,
+                    "altura_m": h_sfc,
+                    "deformacion": None,
+                }
+                registros.insert(0, sfc_record)
         return registros
 
-    def muestra_en(self, momento: datetime, latitud: float, longitud: float, presion_hpa: float) -> dict[str, float] | None:
-        return en_presion(self.columna(momento, latitud, longitud) or [], presion_hpa)
+    def muestra_en(self, momento: datetime, latitud: float, longitud: float, presion_hpa: float, incluir_superficie: bool = False) -> dict[str, float | None] | None:
+        col = self.columna(momento, latitud, longitud, incluir_superficie=incluir_superficie)
+        if not col:
+            return None
+        p_eval = presion_hpa
+        if incluir_superficie and col[0]["r"] is None:
+            p_max = max(r["p"] for r in col)
+            if p_eval > p_max:
+                p_eval = p_max
+        resultado = en_presion(col, p_eval)
+        if resultado is not None:
+            resultado["presion_solicitada_hpa"] = presion_hpa
+            resultado["presion_recortada_superficie"] = p_eval != presion_hpa
+        return resultado
 
     def viento_superficie(self, momento: datetime, latitud: float, longitud: float) -> tuple[float, float] | None:
         self.asegurar()

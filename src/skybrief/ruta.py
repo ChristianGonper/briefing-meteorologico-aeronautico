@@ -83,7 +83,7 @@ def calcular(almacen: Almacen, catalogo: Catalogo, solicitud: SolicitudRuta) -> 
         altitud = perfil.altitud_ft(minuto)
         fase = perfil.fase(minuto)
         presion = presion_isa_hpa(altitud)
-        campo = None if presion is None or episodio.indice_hora(hora_campo) is None else episodio.muestra_en(hora_campo, latitud, longitud, presion)
+        campo = None if presion is None or episodio.indice_hora(hora_campo) is None else episodio.muestra_en(hora_campo, latitud, longitud, presion, incluir_superficie=True)
         indicadores = evaluar(campo, fase)
         temperatura = viento = direccion = altura = None
         if campo is not None and math.isfinite(campo["u"]) and math.isfinite(campo["v"]):
@@ -96,6 +96,8 @@ def calcular(almacen: Almacen, catalogo: Catalogo, solicitud: SolicitudRuta) -> 
             instante=instante, hora_campo=hora_campo, fase=fase,
             altitud_presion_ft=round(altitud, 1), altura_m=None if altura is None else round(altura, 1),
             presion_hpa=None if presion is None else round(presion, 2),
+            presion_evaluada_hpa=None if campo is None else round(campo["presion_hpa"], 2),
+            presion_recortada_superficie=False if campo is None else campo["presion_recortada_superficie"],
             temperatura_c=None if temperatura is None else round(temperatura, 2),
             viento_mps=None if viento is None else round(viento, 2),
             direccion_grados=None if direccion is None else round(direccion, 1),

@@ -190,6 +190,8 @@ class MuestraRuta(BaseModel):
     altitud_presion_ft: float
     altura_m: float | None = None
     presion_hpa: float | None = None
+    presion_evaluada_hpa: float | None = None
+    presion_recortada_superficie: bool = False
     temperatura_c: float | None = None
     viento_mps: float | None = None
     direccion_grados: float | None = None

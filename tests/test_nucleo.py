@@ -224,3 +224,156 @@ def test_api_de_ruta_campo_y_salud(tmp_path: Path):
     assert fuera.status_code == 422
     assert "horas disponibles" in fuera.json()["detail"]
     assert set(VARIABLES_NIVEL)
+
+
+def test_cinco_pares_destacados_y_geodesica():
+    # Coordenadas y elevaciones de los aeropuertos destacados
+    coordenadas = {
+        "LEBL": (41.2971, 2.0785, 14.0),
+        "LEMD": (40.4936, -3.5668, 2000.0),
+        "LFPG": (49.0097, 2.5479, 392.0),
+        "EGLL": (51.4706, -0.4619, 83.0),
+        "EPWA": (52.1657, 20.9671, 362.0),
+        "LELN": (42.5890, -5.6556, 3006.0),
+    }
+    pares = [
+        ("LEBL", "LEMD"),  # Barcelona - Madrid
+        ("LEBL", "LFPG"),  # Barcelona - París
+        ("LEBL", "EGLL"),  # Barcelona - Londres
+        ("EGLL", "EPWA"),  # Londres - Varsovia
+        ("LELN", "LEMD"),  # León - Madrid
+    ]
+    for origen, destino in pares:
+        lat1, lon1, elev1 = coordenadas[origen]
+        lat2, lon2, elev2 = coordenadas[destino]
+        dist_m = distancia_m(lat1, lon1, lat2, lon2)
+        dist_km = dist_m / 1000.0
+        assert dist_km > 250.0  # Todas las rutas destacadas tienen longitud aeronáutica real
+        muestras = muestras_geodesicas(lat1, lon1, lat2, lon2, paso_km=5.0)
+        assert len(muestras) >= 2
+        assert muestras[0][0] == 0.0
+        assert muestras[-1][0] == pytest.approx(dist_km, abs=0.01)
+
+        # Perfil con FL300 y FL alternativo FL240
+        perfil_fl300 = construir_perfil(dist_km, elev1, elev2, 30_000)
+        perfil_fl240 = construir_perfil(dist_km, elev1, elev2, 24_000)
+
+        # Si la ruta es corta (León - Madrid ~288 km), perfil_fl300 puede ser triangular o con crucero muy breve
+        if origen == "LELN" and destino == "LEMD":
+            assert dist_km < 350.0
+        else:
+            assert perfil_fl300.hay_crucero is True
+            assert perfil_fl240.hay_crucero is True
+            dur_crucero_300 = perfil_fl300.duracion_min - (perfil_fl300._ascenso_min + perfil_fl300._descenso_min)
+            dur_crucero_240 = perfil_fl240.duracion_min - (perfil_fl240._ascenso_min + perfil_fl240._descenso_min)
+            assert dur_crucero_240 > dur_crucero_300
+
+
+def test_exclusion_niveles_bajo_superficie(tmp_path: Path):
+    _escribir_episodio(tmp_path)
+    from skybrief.episodios import Almacen
+    almacen = Almacen(tmp_path)
+    episodio = almacen.requerir("2024-03-01")
+
+    # Modificar sp a nivel elevado (ej. 890 hPa en los vecinos)
+    indice_hora = 12
+    campos = episodio._hora_cache(indice_hora)
+    campos["sp"][:] = 89000.0  # 890 hPa
+
+    # Columna en punto interior
+    col = episodio.columna(datetime(2024, 3, 1, 12, 0, tzinfo=timezone.utc), 40.2, -3.2)
+    assert col is not None
+    # Los niveles >= 890 hPa (1000, 975, 950, 925, 900) deben haber sido excluidos
+    niveles_en_col = [r["p"] for r in col]
+    assert all(p < 890.0 for p in niveles_en_col)
+
+    # Muestra a 950 hPa (bajo tierra) devuelve None
+    assert episodio.muestra_en(datetime(2024, 3, 1, 12, 0, tzinfo=timezone.utc), 40.2, -3.2, 950.0) is None
+    # Muestra a 500 hPa (en vuelo) devuelve datos válidos
+    assert episodio.muestra_en(datetime(2024, 3, 1, 12, 0, tzinfo=timezone.utc), 40.2, -3.2, 500.0) is not None
+
+
+def test_distincion_viento_chorro_no_turbulencia_y_precipitacion(tmp_path: Path):
+    _escribir_episodio(tmp_path)
+    cliente = TestClient(crear_aplicacion(tmp_path))
+
+    # Campo de viento a 300 hPa
+    viento = cliente.get("/api/episodios/2024-03-01/campo", params={"hora": 12, "variable": "velocidad_viento", "nivel": 300})
+    assert viento.status_code == 200
+    cuerpo_v = viento.json()
+    assert cuerpo_v["unidad"] == "m/s"
+    assert "no equivale a turbulencia" in (cuerpo_v["nota"] or "")
+
+    # Campo de precipitación con su nota de acumulación
+    precip = cliente.get("/api/episodios/2024-03-01/campo", params={"hora": 12, "variable": "precipitacion"})
+    assert precip.status_code == 200
+    cuerpo_p = precip.json()
+    assert cuerpo_p["unidad"] == "mm"
+    assert "Acumulación de la hora" in (cuerpo_p["nota"] or "")
+
+
+def test_catalogo_publicado_concurso():
+    ruta_cat = Path(__file__).resolve().parent.parent / "datos" / "catalogo" / "catalogo.json"
+    assert ruta_cat.exists(), "El catálogo publicado debe existir."
+    doc = json.loads(ruta_cat.read_text(encoding="utf-8"))
+    assert doc["estado"] == "publicado"
+    assert doc["total"] >= 700
+    aeropuertos = {a["oaci"]: a for a in doc["aeropuertos"]}
+    assert "LELN" in aeropuertos, "LELN debe formar parte del catálogo común."
+    for destacado in ("LEBL", "LEMD", "LFPG", "EGLL", "EPWA"):
+        assert destacado in aeropuertos, f"{destacado} debe estar en el catálogo."
+    for a in doc["aeropuertos"]:
+        assert 27.0 <= a["latitud"] <= 75.0
+        assert -30.0 <= a["longitud"] <= 48.0
+        assert len(a["pistas"]) >= 1
+
+
+def test_episodios_reales_concurso_y_cinco_pares():
+    raiz = Path(__file__).resolve().parent.parent
+    from skybrief.catalogo import Catalogo
+    from skybrief.episodios import Almacen
+    from skybrief.ruta import calcular, RutaRechazada
+    from skybrief.esquemas import SolicitudRuta
+
+    cat = Catalogo(raiz / "datos")
+    almacen = Almacen(raiz)
+    pares = [
+        ("LEBL", "LEMD"),
+        ("LEBL", "LFPG"),
+        ("LEBL", "EGLL"),
+        ("EGLL", "EPWA"),
+        ("LELN", "LEMD"),
+    ]
+
+    for fecha in ("2023-11-02", "2024-03-01"):
+        manifiesto_path = raiz / "datos" / "episodios" / fecha / "manifiesto.json"
+        assert manifiesto_path.exists(), f"Manifiesto de {fecha} no encontrado."
+        man = json.loads(manifiesto_path.read_text(encoding="utf-8"))
+        assert man["completo"] is True
+        assert len(man["horas_utc"]) == 24
+        assert len(man["niveles_hpa"]) == 23
+
+        for orig, dest in pares:
+            salida = datetime.fromisoformat(f"{fecha}T10:00:00+00:00")
+            sol = SolicitudRuta(episodio=fecha, origen=orig, destino=dest, salida=salida, fl=300)
+            res = calcular(almacen, cat, sol)
+            assert res.distancia_km > 250
+            assert res.duracion_minutos > 20
+            assert len(res.muestras) >= 2
+            # Cobertura meteorológica estricta a lo largo de toda la ruta (desde despegue hasta aterrizaje)
+            assert all(m.temperatura_c is not None for m in res.muestras), f"Muestras sin temperatura en {orig}->{dest} ({fecha})"
+            assert all(m.viento_mps is not None for m in res.muestras), f"Muestras sin viento en {orig}->{dest} ({fecha})"
+            assert all(m.ellrod1.estado in ("sin_senal", "bajo", "medio", "alto", "no_aplica") for m in res.muestras), f"Ellrod1 en sin_dato en {orig}->{dest} ({fecha})"
+            assert res.pista_origen is not None
+            assert res.pista_destino is not None
+            # Verificar que cambiar a FL240 altera el perfil
+            sol_fl240 = SolicitudRuta(episodio=fecha, origen=orig, destino=dest, salida=salida, fl=240)
+            res_fl240 = calcular(almacen, cat, sol_fl240)
+            assert res_fl240.fl == 240
+            assert res_fl240.altitud_maxima_ft <= 24_000
+
+        # Comprobar rechazo cuando el vuelo excede el final de la jornada (ej. salida a las 23:30Z)
+        salida_tardia = datetime.fromisoformat(f"{fecha}T23:30:00+00:00")
+        sol_tardia = SolicitudRuta(episodio=fecha, origen="LEBL", destino="LFPG", salida=salida_tardia, fl=300)
+        with pytest.raises(RutaRechazada):
+            calcular(almacen, cat, sol_tardia)

@@ -166,11 +166,14 @@ def partes(oaci: str, request: Request, forzar: bool = False):
 def detalle(request: Request) -> DetalleTecnico:
     return DetalleTecnico(
         texto=(
-            "Los episodios son reanálisis ERA5, no el parte de un vuelo real ni un pronóstico en directo. "
+            "Los episodios son reanálisis ERA5. "
             "La ruta es la geodésica WGS84 entre los dos aeropuertos, recorrida a 700 km/h. "
             "El perfil usa la altitud de presión y la sitúa en el campo con la presión estándar y el geopotencial de ERA5. "
             "No se interpolan horas: el mapa, el perfil y los indicadores cambian de campo al llegar la hora siguiente. "
             "Los niveles cuya presión no es menor que la presión superficial de los nodos vecinos se excluyen. "
+            "Cuando la presión ISA de la altitud solicitada queda bajo la superficie modelada, se evalúa en la presión superficial y se muestran ambas presiones. "
+            "La capa superficial usa viento a 10 m y temperatura a 2 m; carece de humedad, agua líquida y deformación propias. "
+            "Los indicadores que necesitan esas variables quedan sin dato en la interpolación con esa capa. "
             "Fuera de la malla no se extrapola."
         ),
         metodo=METODO,

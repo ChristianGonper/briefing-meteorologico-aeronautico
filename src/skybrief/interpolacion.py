@@ -72,7 +72,7 @@ def deformacion(componente_u: np.ndarray, componente_v: np.ndarray, latitudes: n
     return np.sqrt((du_dx - dv_dy) ** 2 + (dv_dx + du_dy) ** 2)
 
 
-def en_presion(registros: list[dict[str, float]], presion_hpa: float) -> dict[str, float] | None:
+def en_presion(registros: list[dict[str, float | None]], presion_hpa: float) -> dict[str, float | None] | None:
     """Interpola en el logaritmo de la presión entre los dos niveles válidos que la encierran."""
     if len(registros) < 2 or not math.isfinite(presion_hpa):
         return None
@@ -83,7 +83,15 @@ def en_presion(registros: list[dict[str, float]], presion_hpa: float) -> dict[st
             if bajo["p"] == alto["p"]:
                 return None
             fraccion = (math.log(presion_hpa) - math.log(bajo["p"])) / (math.log(alto["p"]) - math.log(bajo["p"]))
-            mezcla = lambda nombre: bajo[nombre] + fraccion * (alto[nombre] - bajo[nombre])
+            def mezcla(nombre: str) -> float | None:
+                inferior, superior = bajo[nombre], alto[nombre]
+                if fraccion == 0:
+                    return inferior
+                if fraccion == 1:
+                    return superior
+                if inferior is None or superior is None:
+                    return None
+                return inferior + fraccion * (superior - inferior)
             dz = alto["altura_m"] - bajo["altura_m"]
             if dz == 0:
                 return None
@@ -95,7 +103,7 @@ def en_presion(registros: list[dict[str, float]], presion_hpa: float) -> dict[st
                 "v": mezcla("v"),
                 "temperatura_c": mezcla("t") - 273.15,
                 "humedad_pct": mezcla("r"),
-                "liquido_gkg": max(0.0, mezcla("clwc")) * 1000,
+                "liquido_gkg": None if mezcla("clwc") is None else max(0.0, mezcla("clwc")) * 1000,
                 "deformacion_s1": mezcla("deformacion"),
                 "cizalladura_s1": cizalla,
                 "geopotencial": mezcla("z"),
