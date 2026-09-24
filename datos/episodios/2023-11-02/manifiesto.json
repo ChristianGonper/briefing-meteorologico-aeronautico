@@ -1,15 +1,179 @@
 {
   "fecha": "2023-11-02",
-  "completo": false,
-  "uso": "piloto",
-  "motivo": "Muestra de dos horas del recorte europeo ya versionado en datos-piloto. No es la jornada del concurso: faltan horas y la presión al nivel del mar, la temperatura a 2 m, la nubosidad y la precipitación.",
+  "completo": true,
+  "uso": "concurso",
   "fuente": "Copernicus ERA5",
+  "licencia": "Licence to use Copernicus Products",
+  "generado_en": "2026-09-24T07:08:01.089431+00:00",
+  "cobertura": {
+    "latitud_min": 27.0,
+    "latitud_max": 75.0,
+    "longitud_min": -30.0,
+    "longitud_max": 48.0
+  },
+  "resolucion_grados": 0.25,
+  "horas_utc": [
+    "2023-11-02T00:00:00+00:00",
+    "2023-11-02T01:00:00+00:00",
+    "2023-11-02T02:00:00+00:00",
+    "2023-11-02T03:00:00+00:00",
+    "2023-11-02T04:00:00+00:00",
+    "2023-11-02T05:00:00+00:00",
+    "2023-11-02T06:00:00+00:00",
+    "2023-11-02T07:00:00+00:00",
+    "2023-11-02T08:00:00+00:00",
+    "2023-11-02T09:00:00+00:00",
+    "2023-11-02T10:00:00+00:00",
+    "2023-11-02T11:00:00+00:00",
+    "2023-11-02T12:00:00+00:00",
+    "2023-11-02T13:00:00+00:00",
+    "2023-11-02T14:00:00+00:00",
+    "2023-11-02T15:00:00+00:00",
+    "2023-11-02T16:00:00+00:00",
+    "2023-11-02T17:00:00+00:00",
+    "2023-11-02T18:00:00+00:00",
+    "2023-11-02T19:00:00+00:00",
+    "2023-11-02T20:00:00+00:00",
+    "2023-11-02T21:00:00+00:00",
+    "2023-11-02T22:00:00+00:00",
+    "2023-11-02T23:00:00+00:00"
+  ],
+  "niveles_hpa": [
+    1000,
+    975,
+    950,
+    925,
+    900,
+    875,
+    850,
+    825,
+    800,
+    775,
+    750,
+    700,
+    650,
+    600,
+    550,
+    500,
+    450,
+    400,
+    350,
+    300,
+    250,
+    225,
+    200
+  ],
+  "variables_nivel": [
+    "u",
+    "v",
+    "z",
+    "t",
+    "r",
+    "clwc"
+  ],
+  "variables_superficie": [
+    "u10",
+    "v10",
+    "sp",
+    "msl",
+    "t2m",
+    "tcc",
+    "tp"
+  ],
+  "variables_ausentes": [],
+  "precipitacion": "Acumulación de la hora que termina en la validez indicada.",
+  "consulta": {
+    "niveles": {
+      "product_type": [
+        "reanalysis"
+      ],
+      "year": [
+        "2023"
+      ],
+      "month": [
+        "11"
+      ],
+      "day": [
+        "02"
+      ],
+      "time": [
+        "00:00",
+        "01:00",
+        "02:00",
+        "03:00",
+        "04:00",
+        "05:00",
+        "06:00",
+        "07:00",
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "18:00",
+        "19:00",
+        "20:00",
+        "21:00",
+        "22:00",
+        "23:00"
+      ],
+      "area": [
+        75.0,
+        -30.0,
+        27.0,
+        48.0
+      ],
+      "data_format": "netcdf",
+      "variable": [
+        "u_component_of_wind",
+        "v_component_of_wind",
+        "geopotential",
+        "temperature",
+        "relative_humidity",
+        "specific_cloud_liquid_water_content"
+      ],
+      "pressure_level": [
+        "1000",
+        "975",
+        "950",
+        "925",
+        "900",
+        "875",
+        "850",
+        "825",
+        "800",
+        "775",
+        "750",
+        "700",
+        "650",
+        "600",
+        "550",
+        "500",
+        "450",
+        "400",
+        "350",
+        "300",
+        "250",
+        "225",
+        "200"
+      ]
+    }
+  },
   "archivos": {
     "niveles": {
-      "ruta": "datos-piloto/era5/europa-chorro-2023-11-02/niveles-presion-europa-23-niveles.nc"
+      "nombre": "niveles.nc",
+      "bytes": 338466799,
+      "sha256": "e3f829fed6ec282f59d8f31611f3037ecf4a62fa02dd4c993e65cf2eb94eae3c"
     },
     "superficie": {
-      "ruta": "datos-piloto/era5/europa-chorro-2023-11-02/superficie-europa.nc"
+      "nombre": "superficie.nc",
+      "bytes": 40655342,
+      "sha256": "3e1d4bc717d83e6bd663f78327b6b4b65c059648d26fba4dfd5946a05bc8dce4"
     }
   }
 }
