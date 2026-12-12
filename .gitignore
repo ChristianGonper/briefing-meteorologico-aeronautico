@@ -1,3 +1,4 @@
+# Python
 .venv/
 *.egg-info/
 __pycache__/
@@ -5,10 +6,13 @@ __pycache__/
 *.py[cod]
 .mypy_cache/
 .ruff_cache/
+.coverage
+coverage/
 
+# Frontend (client/)
 node_modules/
-cliente/dist/
-cliente/.vite/
+client/dist/
+client/.vite/
 
 # Paquete local voluminoso y credenciales. Los manifiestos sí se versionan.
 datos/brutos/
@@ -17,6 +21,13 @@ datos/fuentes/
 datos/episodios/**/*.nc
 .cdsapirc
 *.cdsapirc
+.env
+.env.*
 
-# Archivos temporales
+# Archivos temporales, SO y editores
 tmp/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

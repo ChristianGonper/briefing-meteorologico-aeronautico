@@ -1,7 +1,7 @@
 [project]
 name = "skybrief"
 version = "0.1.0"
-description = "Briefing meteorológico aeronáutico para el concurso"
+description = "AeroLab SkyBrief — European aviation weather briefing app with live METAR/TAF, Copernicus ERA5 synoptic maps, and WGS84 vertical profiles"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
